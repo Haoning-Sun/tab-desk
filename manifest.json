@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "页间 · 新标签页整理",
-  "version": "1.4.0",
-  "description": "每次打开新标签页，就能查找、切换和整理已打开的标签页。",
+  "name": "Tab Desk - New Tab Manager",
+  "version": "1.4.1",
+  "description": "Find, switch between, and organize your open tabs from every new tab.",
   "minimum_chrome_version": "109",
   "permissions": [
     "tabs",

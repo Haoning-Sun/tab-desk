@@ -1,4 +1,4 @@
-const bookmarksDate = new Intl.DateTimeFormat('zh-CN', {
+const bookmarksDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
@@ -9,8 +9,8 @@ const bookmarksDate = new Intl.DateTimeFormat('zh-CN', {
 
 function siteLabel(url, isWeb) {
   if (isWeb) return new URL(url).hostname.replace(/^www\./i, '');
-  if (url.startsWith('file:')) return '本地文件';
-  if (url.startsWith('chrome-extension:')) return 'Chrome 扩展';
+  if (url.startsWith('file:')) return 'Local file';
+  if (url.startsWith('chrome-extension:')) return 'Chrome extension';
   return 'Chrome';
 }
 
@@ -18,8 +18,8 @@ function describeTab(tab) {
   const url = tab.url || tab.pendingUrl || '';
   const isNewTab = /^(chrome:\/\/newtab\/?|chrome-extension:\/\/[^/]+\/newtab\.html)$/.test(url);
   const isWeb = /^https?:\/\//i.test(url);
-  const title = isNewTab ? '新标签页' : tab.title?.trim() || url || '未命名标签页';
-  const address = isNewTab ? 'Chrome 新标签页' : url.replace(/^https?:\/\//i, '');
+  const title = isNewTab ? 'New tab' : tab.title?.trim() || url || 'Untitled tab';
+  const address = isNewTab ? 'Chrome new tab' : url.replace(/^https?:\/\//i, '');
   return {
     ...tab,
     title,
@@ -33,7 +33,7 @@ function describeTab(tab) {
 
 export async function currentTab() {
   const tab = await chrome.tabs.getCurrent();
-  if (!tab) throw new Error('无法识别当前标签页');
+  if (!tab) throw new Error('Unable to identify the current tab');
   return tab;
 }
 
@@ -75,7 +75,7 @@ export function closeTabs(tabs) {
 
 export async function saveBookmarks(tabs) {
   const eligible = tabs.filter(tab => tab.webUrl);
-  const title = '页间 · ' + bookmarksDate.format(new Date());
+  const title = 'Tab Desk · ' + bookmarksDate.format(new Date());
   const folder = await chrome.bookmarks.create({ title });
   const saved = await settle(eligible, tab => chrome.bookmarks.create({
     parentId: folder.id,

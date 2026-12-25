@@ -47,7 +47,7 @@ function createTile(id) {
   const pin = button('icon-button pin-tab', 'pin');
   pin.append(icon('pin'));
   const close = button('icon-button close-tab', 'close');
-  close.title = '关闭标签页';
+  close.title = 'Close tab';
   close.append(icon('close'));
   const actions = element('span', 'tab-actions');
   actions.append(pin, close);
@@ -80,12 +80,12 @@ function updateTile(tile, tab, windowName) {
   }
   if (tile.tab?.title !== tab.title) {
     tile.title.textContent = tab.title;
-    tile.pin.setAttribute('aria-label', '固定标签页：' + tab.title);
-    tile.close.setAttribute('aria-label', '关闭标签页：' + tab.title);
-    tile.select.setAttribute('aria-label', '选择标签页：' + tab.title);
+    tile.pin.setAttribute('aria-label', 'Pin tab: ' + tab.title);
+    tile.close.setAttribute('aria-label', 'Close tab: ' + tab.title);
+    tile.select.setAttribute('aria-label', 'Select tab: ' + tab.title);
   }
   if (tile.tab?.pinned !== tab.pinned) {
-    tile.pin.title = tab.pinned ? '取消固定' : '固定标签页';
+    tile.pin.title = tab.pinned ? 'Unpin tab' : 'Pin tab';
     tile.pin.setAttribute('aria-pressed', String(tab.pinned));
   }
   if (tile.tab?.title !== tab.title || tile.tab?.address !== tab.address || tile.windowName !== windowName) {
@@ -121,11 +121,11 @@ function createSection(id) {
 function updateSection(section, group) {
   if (section.name.textContent !== group.name) {
     section.name.textContent = group.name;
-    section.deck.setAttribute('aria-label', group.name + '的标签页');
+    section.deck.setAttribute('aria-label', group.name + ' tabs');
   }
   const count = String(group.tabs.length);
   if (section.count.textContent !== count) section.count.textContent = count;
-  section.toggle.setAttribute('aria-label', group.name + '，' + count + ' 个标签页');
+  section.toggle.setAttribute('aria-label', group.name + ', ' + count + (count === '1' ? ' tab' : ' tabs'));
   section.toggle.setAttribute('aria-expanded', String(!group.collapsed));
   section.deck.hidden = group.collapsed;
   section.group = group;
@@ -151,16 +151,16 @@ export function renderSelection(selected) {
     const checked = selected.has(tile.tab.id);
     tile.node.toggleAttribute('data-selected', checked);
     tile.select.setAttribute('aria-pressed', String(checked));
-    tile.select.title = checked ? '取消选择' : '选择标签页';
-    tile.open.setAttribute('aria-label', (selecting ? '选择标签页：' : '切换到：') + tile.tab.title);
+    tile.select.title = checked ? 'Deselect' : 'Select tab';
+    tile.open.setAttribute('aria-label', (selecting ? 'Select tab: ' : 'Switch to: ') + tile.tab.title);
     if (selecting) tile.open.setAttribute('aria-pressed', String(checked));
     else tile.open.removeAttribute('aria-pressed');
   }
   for (const { group, select } of sections.values()) {
     const allSelected = group.tabs.every(tab => selected.has(tab.id));
     select.hidden = !selecting || group.collapsed;
-    select.textContent = allSelected ? '取消全选' : '选择本窗口';
-    select.setAttribute('aria-label', allSelected ? '取消全选：' + group.name : '选择：' + group.name);
+    select.textContent = allSelected ? 'Deselect all' : 'Select window';
+    select.setAttribute('aria-label', allSelected ? 'Deselect all: ' + group.name : 'Select: ' + group.name);
   }
 }
 

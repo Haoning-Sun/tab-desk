@@ -1,35 +1,40 @@
-# 页间 · 新标签页整理
+# Tab Desk
 
-每次点 Chrome 标签栏的「+」，或按 `⌘T`（Mac）／`Ctrl+T`（Windows、Linux），就会进入页间。地址栏仍可直接输入网址或搜索。
+Tab Desk turns Chrome's new tab page into a workspace for finding, switching between, and organizing open tabs across windows.
 
-![页间扩展界面，使用测试页面展示](assets/screenshot.png)
+![Tab Desk showing example tabs grouped by window](assets/screenshot.png)
 
-## 安装
+## Install
 
-1. 下载本仓库并解压，或者克隆仓库。在 Chrome 打开 `chrome://extensions/`。
-2. 打开右上角的「开发者模式」。
-3. 点「加载已解压的扩展程序」，选中包含 `manifest.json` 的 `tab-desk` 文件夹。
-4. 新建一个标签页。如果 Chrome 询问是否保留扩展修改的新标签页，选择保留。
+1. Download and unzip this repository, or clone it locally.
+2. Open `chrome://extensions/` in Chrome and enable **Developer mode**.
+3. Click **Load unpacked** and select the directory containing `manifest.json`.
+4. Open a new tab. If Chrome asks whether to keep the new tab page, choose **Keep it**.
 
-请保留解压后的文件夹。停用扩展后，Chrome 会恢复使用原有的新标签页设置。
+Keep the extension directory on disk. Chrome loads the extension from that location.
 
-## 使用
+## Use
 
-- 标签页按窗口排列为卡片，显示网站图标、域名和标题。点击窗口名称可折叠该窗口。鼠标指向卡片可查看完整标题和网址。
-- **全部／当前窗口／重复**用于筛选已打开的标签页。重复按完整网址计算，包含查询参数和片段。
-- **搜索标题或网址**可通过右上角放大镜或 `/` 打开。按向下键进入结果，可用方向键浏览卡片，也可按 Enter 切到第一项。按 Escape 可收起搜索。
-- 点网站图标可勾选，图标会在原位变成对勾。鼠标移到卡片上，或者用 Tab 键聚焦卡片时，可固定或关闭该标签页。
-- **批量操作**从勾选任一卡片开始。底部出现操作栏，此时点其他卡片可继续选择。清空选择后，操作栏收起。「选择本窗口」选择该窗口内符合筛选的卡片。「全选可见」选择全部已展开的匹配卡片。更改筛选或搜索词会清空选择，批量关闭前会提示确认。
-- **存为书签**会在「其他书签」下创建一个带时间的文件夹，保存所选 HTTP 和 HTTPS 网页。保存后可再点「关闭所选」。浏览器内部页面等其他类型会跳过。
-- 误关标签页时，按 `⌘⇧T`（Mac）／`Ctrl+Shift+T`（Windows、Linux）调用 Chrome 自带的恢复功能。
+- Browse open tabs as cards grouped by window. Click a window heading to collapse or expand its cards.
+- Use **All**, **Current window**, and **Duplicates** to filter tabs. Duplicates are identified by their complete URL, including query parameters and fragments.
+- Open search with the magnifying glass or `/`. Search by title or URL, press the down arrow to enter the results, or press Enter to switch to the first match. Escape closes search.
+- Click a site's icon to select a tab. Hover over a card, or focus it with the keyboard, to pin or close it.
+- Select one or more cards to reveal the batch toolbar. You can select the matching tabs in one window, select all visible tabs, save selected pages as bookmarks, or close them. Changing the filter or search clears the selection. Closing multiple tabs requires confirmation.
+- **Bookmark** creates a dated folder under **Other Bookmarks** for selected HTTP and HTTPS pages. Browser-internal pages and other URL types are skipped.
+- To reopen a closed tab, use Chrome's `⌘⇧T` shortcut on macOS or `Ctrl+Shift+T` on Windows and Linux.
 
-## 支持与权限
+## Compatibility and permissions
 
-- 支持 Chrome 109 及以上版本。Chrome 的无痕窗口使用自己的新标签页。
-- 扩展在浏览器本地读取标签页标题、网址和图标，并通过 Chrome 书签接口保存所选网页。扩展没有服务器、账号或分析功能。Chrome 自身的书签同步设置仍然适用。
-- `tabs` 用于读取和管理标签页，`bookmarks` 用于保存所选网页，`favicon` 用于显示网站图标。
-- 如果有其他扩展接管新标签页，可在扩展管理页停用冲突的扩展。
+Tab Desk requires Chrome 109 or later. Incognito windows use Chrome's own new tab page.
 
-## 许可证
+The extension processes tab titles, URLs, and icons locally. It has no server, account, or analytics. Chrome's bookmark sync settings still apply.
+
+- `tabs` reads and manages open tabs.
+- `bookmarks` saves selected web pages.
+- `favicon` displays website icons.
+
+If another extension controls the new tab page, disable the conflicting extension in Chrome's extension manager.
+
+## License
 
 [MIT License](LICENSE)

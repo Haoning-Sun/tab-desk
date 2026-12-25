@@ -58,12 +58,12 @@ function renderControls() {
   document.body.toggleAttribute('data-selecting', count > 0);
   bulk.hidden = count === 0;
   const selectionLabel = byId('selection-label');
-  const selectionText = '已选 ' + count;
+  const selectionText = count + ' selected';
   if (selectionLabel.textContent !== selectionText) selectionLabel.textContent = selectionText;
   selectAll.disabled = !state.visible.length;
-  selectAll.textContent = count && count === state.visible.length ? '取消全选' : '全选可见';
+  selectAll.textContent = count && count === state.visible.length ? 'Deselect all' : 'Select visible';
   save.disabled = state.busy || !hasWebPages;
-  save.title = '将所选网页保存到“其他书签”的新文件夹，仅支持 HTTP 和 HTTPS 网页';
+  save.title = 'Save selected HTTP and HTTPS pages to a new folder in Other Bookmarks';
   closeSelected.disabled = state.busy || count === 0;
 }
 
@@ -109,18 +109,18 @@ function render() {
 
   const matches = counts[state.scope];
   const status = byId('results-status');
-  const statusText = '显示 ' + visible.length + ' 个标签页' +
-    (visible.length < matches ? '，另有 ' + (matches - visible.length) + ' 个已折叠' : '');
+  const statusText = visible.length + ' tabs shown' +
+    (visible.length < matches ? ', ' + (matches - visible.length) + ' collapsed' : '');
   if (status.textContent !== statusText) status.textContent = statusText;
 
   if (matches) {
     showEmpty('');
   } else if (query) {
-    showEmpty('没有匹配的标签页', '试试其他标题或网址。', '清空搜索');
+    showEmpty('No matching tabs', 'Try another title or URL.', 'Clear search');
   } else if (state.scope === 'duplicates') {
-    showEmpty('没有重复网页', '完整网址相同的网页会显示在这里。');
+    showEmpty('No duplicate pages', 'Pages with identical URLs will appear here.');
   } else {
-    showEmpty('这里还没有其他标签页', '打开网页后，就能在这里切换和整理。');
+    showEmpty('No other tabs here', 'Open a page to find and organize it here.');
   }
 }
 
@@ -139,9 +139,9 @@ async function refresh() {
     console.error(error);
     workspace.setAttribute('aria-busy', 'false');
     if (state.ready) {
-      announce('无法刷新标签页。请重新加载此页后重试。');
+      announce('Unable to refresh tabs. Reload this page and try again.');
     } else {
-      showEmpty('读取失败', '请在 Chrome 中通过新标签页打开此扩展。', '重试');
+      showEmpty('Could not load tabs', 'Open this extension as a new tab in Chrome.', 'Retry');
     }
   }
 }
@@ -160,7 +160,7 @@ async function runAction(operation) {
     await operation();
   } catch (error) {
     console.error(error);
-    announce('操作未完成，标签页或书签可能已变更。请重试。');
+    announce('Could not complete the action. Tabs or bookmarks may have changed. Try again.');
   } finally {
     clearTimeout(refreshTimer);
     await refresh();
@@ -176,10 +176,10 @@ function remove(tabs) {
   return runAction(async () => {
     const closed = await closeTabs(tabs);
     const remaining = tabs.length - closed;
-    const summary = closed ? '已关闭 ' + closed + ' 个标签页。' : '';
+    const summary = closed ? 'Closed ' + closed + (closed === 1 ? ' tab. ' : ' tabs. ') : '';
     const detail = remaining
-      ? '有 ' + remaining + ' 个标签页未能关闭，请检查它们是否仍然打开。'
-      : '可按 ' + undoShortcut + ' 重新打开。';
+      ? remaining + (remaining === 1 ? ' tab could not be closed.' : ' tabs could not be closed.')
+      : 'Press ' + undoShortcut + ' to reopen closed tabs.';
     announce(summary + detail);
   });
 }
@@ -195,8 +195,8 @@ function setSearchOpen(open) {
   searchPanel.hidden = !open;
   searchPanel.parentElement.toggleAttribute('data-open', open);
   searchToggle.setAttribute('aria-expanded', String(open));
-  searchToggle.setAttribute('aria-label', open ? '关闭搜索' : '搜索标签页');
-  searchToggle.title = open ? '关闭搜索（Esc）' : '搜索标签页（/）';
+  searchToggle.setAttribute('aria-label', open ? 'Close search' : 'Search tabs');
+  searchToggle.title = open ? 'Close search (Esc)' : 'Search tabs (/)';
   searchIcon.setAttribute('href', open ? '#i-close' : '#i-search');
   if (open) {
     search.focus();
@@ -340,9 +340,9 @@ save.addEventListener('click', () => {
   const tabs = selectedTabs();
   runAction(async () => {
     const { title, saved, skipped, failed } = await saveBookmarks(tabs);
-    const summary = saved ? '已存入“其他书签”中的“' + title + '”。' : '';
-    const skippedMessage = skipped ? '跳过 ' + skipped + ' 个浏览器内部页面或其他非网页标签。' : '';
-    const error = failed ? '有 ' + failed + ' 个网页保存失败。' : '';
+    const summary = saved ? 'Saved to “' + title + '” in Other Bookmarks. ' : '';
+    const skippedMessage = skipped ? 'Skipped ' + skipped + (skipped === 1 ? ' non-web tab. ' : ' non-web tabs. ') : '';
+    const error = failed ? failed + (failed === 1 ? ' page could not be saved.' : ' pages could not be saved.') : '';
     announce(summary + skippedMessage + error);
   });
 });
@@ -355,8 +355,8 @@ closeSelected.addEventListener('click', () => {
   }
   const pinned = tabs.filter(tab => tab.pinned).length;
   pendingClose = tabs;
-  byId('confirm-detail').textContent = '将关闭 ' + tabs.length + ' 个标签页。' +
-    (pinned ? '其中 ' + pinned + ' 个已固定。' : '');
+  byId('confirm-detail').textContent = 'This will close ' + tabs.length + ' tabs. ' +
+    (pinned ? pinned + (pinned === 1 ? ' pinned tab is included.' : ' pinned tabs are included.') : '');
   dialog.returnValue = '';
   dialog.showModal();
 });

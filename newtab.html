@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>新标签页 · 页间</title>
+  <title>New Tab - Tab Desk</title>
   <link rel="icon" href="icons/icon32.png">
   <link rel="stylesheet" href="newtab.css">
   <script type="module" src="newtab.js"></script>
@@ -22,45 +22,45 @@
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16m-8-8c5 4 5 12 0 16-5-4-5-12 0-16z"/></symbol>
   </svg>
 
-  <h1 class="visually-hidden">整理标签页</h1>
+  <h1 class="visually-hidden">Organize tabs</h1>
   <header class="toolbar">
     <div class="toolbar-inner">
-      <div class="filters" role="group" aria-label="筛选范围">
-        <button class="filter" type="button" data-scope="all" aria-pressed="true">全部<span class="count" hidden></span></button>
-        <button class="filter" type="button" data-scope="current" aria-pressed="false">当前窗口<span class="count" hidden></span></button>
-        <button class="filter" type="button" data-scope="duplicates" aria-pressed="false" title="完整网址相同的网页">重复<span class="count" hidden></span></button>
+      <div class="filters" role="group" aria-label="Filter tabs">
+        <button class="filter" type="button" data-scope="all" aria-pressed="true">All<span class="count" hidden></span></button>
+        <button class="filter" type="button" data-scope="current" aria-pressed="false">Current window<span class="count" hidden></span></button>
+        <button class="filter" type="button" data-scope="duplicates" aria-pressed="false" title="Pages with identical URLs">Duplicates<span class="count" hidden></span></button>
       </div>
       <div class="search-tools">
         <div id="search-panel" class="search" hidden>
-          <input id="search" type="search" placeholder="搜标题或网址" aria-label="搜索标题或网址" aria-describedby="search-keyboard" autocomplete="off" spellcheck="false">
-          <span id="search-keyboard" class="visually-hidden">按向下箭头浏览结果，或按 Enter 打开第一项。</span>
+          <input id="search" type="search" placeholder="Search titles or URLs" aria-label="Search titles or URLs" aria-describedby="search-keyboard" autocomplete="off" spellcheck="false">
+          <span id="search-keyboard" class="visually-hidden">Press the down arrow to browse results, or Enter to open the first result.</span>
         </div>
-        <button id="search-toggle" class="icon-button" type="button" aria-label="搜索标签页" title="搜索标签页（/）" aria-expanded="false" aria-controls="search-panel"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button id="search-toggle" class="icon-button" type="button" aria-label="Search tabs" title="Search tabs (/)" aria-expanded="false" aria-controls="search-panel"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
       </div>
     </div>
   </header>
 
   <div class="floating">
     <div id="notice" role="status" aria-atomic="true"></div>
-    <section id="bulk" class="bulk" aria-label="批量操作" hidden>
+    <section id="bulk" class="bulk" aria-label="Bulk actions" hidden>
       <div class="bulk-summary">
-        <span id="selection-label" role="status">已选 0</span>
-        <button id="select-all" type="button" class="button bulk-text">全选可见</button>
+        <span id="selection-label" role="status">0 selected</span>
+        <button id="select-all" type="button" class="button bulk-text">Select visible</button>
       </div>
       <div class="bulk-actions">
-        <button id="save" type="button" class="button bulk-text" disabled><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>存为书签</button>
-        <button id="close-selected" type="button" class="button danger-solid" disabled>关闭所选</button>
-        <button id="exit-selection" type="button" class="icon-button" title="清除选择" aria-label="清除选择"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button id="save" type="button" class="button bulk-text" disabled><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Bookmark</button>
+        <button id="close-selected" type="button" class="button danger-solid" disabled>Close selected</button>
+        <button id="exit-selection" type="button" class="icon-button" title="Clear selection" aria-label="Clear selection"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
     </section>
   </div>
 
-  <main class="workspace" aria-label="已打开的标签页" aria-busy="true">
+  <main class="workspace" aria-label="Open tabs" aria-busy="true">
     <div id="results-status" class="visually-hidden" role="status"></div>
     <div id="results" class="window-groups"></div>
     <div id="empty" class="empty">
       <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg></div>
-      <p id="empty-title">正在读取标签页…</p>
+      <p id="empty-title">Loading tabs…</p>
       <p id="empty-detail"></p>
       <button id="empty-action" type="button" class="button" hidden></button>
     </div>
@@ -68,11 +68,11 @@
 
   <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
     <form method="dialog">
-      <h2 id="confirm-title">关闭所选标签页？</h2>
+      <h2 id="confirm-title">Close selected tabs?</h2>
       <p id="confirm-detail"></p>
       <div class="dialog-actions">
-        <button class="button" value="cancel" autofocus>取消</button>
-        <button class="button danger-solid" value="close">关闭标签页</button>
+        <button class="button" value="cancel" autofocus>Cancel</button>
+        <button class="button danger-solid" value="close">Close tabs</button>
       </div>
     </form>
   </dialog>

@@ -25,7 +25,7 @@ export function buildTabView(tabs, { currentWindow, scope, query, collapsed }) {
   for (const tab of scopes[scope]) byWindow.get(tab.windowId).push(tab);
   const groups = windows.map((id, index) => ({
     id,
-    name: index ? '窗口 ' + (index + 1) : '当前窗口',
+    name: index ? 'Window ' + (index + 1) : 'Current window',
     tabs: byWindow.get(id).sort((a, b) => a.index - b.index),
     collapsed: collapsed.has(id),
   })).filter(group => group.tabs.length);
