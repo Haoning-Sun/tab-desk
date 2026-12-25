@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>新标签页 · 页间</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="newtab.css">
+  <script type="module" src="newtab.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="6" y="3.5" width="13.5" height="14" rx="2"/><path d="M4 8.5v10a2 2 0 0 0 2 2h9m-5-13h5.5m-5.5 4h3.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="m15 3 6 6-2 1-4 4v3l-2 2-3.5-3.5L5 20l-1-1 4.5-4.5L5 11l2-2h3l4-4z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M4 9h16m-13-2h.1m2.7 0h.1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16m-8-8c5 4 5 12 0 16-5-4-5-12 0-16z"/></symbol>
+  </svg>
+
+  <h1 class="visually-hidden">整理标签页</h1>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="filters" role="group" aria-label="筛选范围">
+        <button class="filter" type="button" data-scope="all" aria-pressed="true">全部<span class="count" hidden></span></button>
+        <button class="filter" type="button" data-scope="current" aria-pressed="false">当前窗口<span class="count" hidden></span></button>
+        <button class="filter" type="button" data-scope="duplicates" aria-pressed="false" title="完整网址相同的网页">重复<span class="count" hidden></span></button>
+      </div>
+      <div class="search-tools">
+        <div id="search-panel" class="search" hidden>
+          <input id="search" type="search" placeholder="搜标题或网址" aria-label="搜索标题或网址" aria-describedby="search-keyboard" autocomplete="off" spellcheck="false">
+          <span id="search-keyboard" class="visually-hidden">按向下箭头浏览结果，或按 Enter 打开第一项。</span>
+        </div>
+        <button id="search-toggle" class="icon-button" type="button" aria-label="搜索标签页" title="搜索标签页（/）" aria-expanded="false" aria-controls="search-panel"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="floating">
+    <div id="notice" role="status" aria-atomic="true"></div>
+    <section id="bulk" class="bulk" aria-label="批量操作" hidden>
+      <div class="bulk-summary">
+        <span id="selection-label" role="status">已选 0</span>
+        <button id="select-all" type="button" class="button bulk-text">全选可见</button>
+      </div>
+      <div class="bulk-actions">
+        <button id="save" type="button" class="button bulk-text" disabled><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>存为书签</button>
+        <button id="close-selected" type="button" class="button danger-solid" disabled>关闭所选</button>
+        <button id="exit-selection" type="button" class="icon-button" title="清除选择" aria-label="清除选择"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <main class="workspace" aria-label="已打开的标签页" aria-busy="true">
+    <div id="results-status" class="visually-hidden" role="status"></div>
+    <div id="results" class="window-groups"></div>
+    <div id="empty" class="empty">
+      <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg></div>
+      <p id="empty-title">正在读取标签页…</p>
+      <p id="empty-detail"></p>
+      <button id="empty-action" type="button" class="button" hidden></button>
+    </div>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+    <form method="dialog">
+      <h2 id="confirm-title">关闭所选标签页？</h2>
+      <p id="confirm-detail"></p>
+      <div class="dialog-actions">
+        <button class="button" value="cancel" autofocus>取消</button>
+        <button class="button danger-solid" value="close">关闭标签页</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>
